@@ -44,7 +44,7 @@ const StyledTimestamp = styled.div`
   svg {
     width: 12px;
     height: 12px;
-    color: #10b981;
+    color: var(--brand-colors-primary, #10b981);
     flex-shrink: 0;
   }
 `
@@ -93,8 +93,8 @@ const StyledInput = styled.input`
 
   &:focus {
     background: white;
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    border-color: var(--brand-colors-primary, #10b981);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-colors-primary, #10b981) 10%, transparent);
   }
 
   &::placeholder {
@@ -122,8 +122,8 @@ const StyledTextarea = styled.textarea`
 
   &:focus {
     background: white;
-    border-color: #10b981;
-    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+    border-color: var(--brand-colors-primary, #10b981);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-colors-primary, #10b981) 10%, transparent);
   }
 
   &::placeholder {
@@ -157,14 +157,14 @@ const StyledButton = styled.button<{ $variant?: 'primary' | 'danger' | 'secondar
     switch (props.$variant) {
       case 'primary':
         return `
-          background: #10b981;
-          color: white;
+          background: var(--brand-colors-primary, #10b981);
+          color: var(--button-text-color, #fff);
           &:hover:not(:disabled) { 
-            background: #059669;
+            background: color-mix(in srgb, var(--brand-colors-primary, #10b981) 85%, #000);
             transform: translateY(-1px);
           }
           &:active:not(:disabled) {
-            background: #047857;
+            background: color-mix(in srgb, var(--brand-colors-primary, #10b981) 75%, #000);
             transform: translateY(0);
           }
         `
