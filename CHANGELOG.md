@@ -1,3 +1,10 @@
+## [1.26.3](https://github.com/Suada-Learning/suada-components/compare/v1.26.2...v1.26.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* use the organisation colour in the add note modal ([cf52cf8](https://github.com/Suada-Learning/suada-components/commit/cf52cf8adcb877a2aca87be1fc6e026ba19648b6))
+
 ## [1.26.2](https://github.com/Suada-Learning/suada-components/compare/v1.26.1...v1.26.2) (2026-11-24)
 
 
