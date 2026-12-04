@@ -72,16 +72,24 @@ function usePlayerControls({
 
   // Using previous method for old videos(we used to parse subtitles via link)
   useEffect(() => {
-    if (subtitleUrl) {
-      fetch(subtitleUrl)
-        .then(response => response.text())
-        .then(content => {
-          const parsedSubtitles = parseVTT(content)
-          setSubtitles(parsedSubtitles)
-        })
-        .catch(error => {
-          console.error('Error fetching external subtitles:', error)
-        })
+    // The player stays mounted across lessons and languages, so the previous video's captions must go first
+    setSubtitles([])
+    setCurrentSubtitle('')
+    lastSubtitleIndexRef.current = null
+    if (!subtitleUrl) return
+
+    let isCurrent = true
+    fetch(subtitleUrl)
+      .then(response => response.text())
+      .then(content => {
+        if (isCurrent) setSubtitles(parseVTT(content))
+      })
+      .catch(error => {
+        console.error('Error fetching external subtitles:', error)
+      })
+
+    return (): void => {
+      isCurrent = false
     }
   }, [subtitleUrl])
 
