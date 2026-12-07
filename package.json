@@ -162,6 +162,9 @@
     },
     "@eslint/config-array": {
       "minimatch": "^11.0.10"
+    },
+    "@joshwooding/vite-plugin-react-docgen-typescript": {
+      "glob": "^14.0.8"
     }
   }
 }
