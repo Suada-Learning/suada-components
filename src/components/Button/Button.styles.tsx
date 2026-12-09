@@ -8,7 +8,7 @@ export const StyledButton = styled.button<StyledButtonProps>`
   align-items: center;
   gap: 10px;
   border-radius: 8px;
-  text-transform: capitalize;
+  text-transform: var(--title-case, capitalize);
   transition: 0.6s cubic-bezier(0.79, 0.01, 0.15, 0.99);
   cursor: pointer;
   white-space: nowrap;

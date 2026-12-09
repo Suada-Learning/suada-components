@@ -1,5 +1,4 @@
 import styled from 'styled-components'
-import { styled as MUIStyled } from '@mui/material/styles'
 import { Typography } from '@mui/material'
 
 // CourseLayout
@@ -169,7 +168,7 @@ export const CourseStatusContainer = styled.div<{ $status: boolean }>`
   color: #fff;
   height: 32px;
   padding: 4px 12px;
-  text-transform: capitalize;
+  text-transform: var(--title-case, capitalize);
   border-radius: 4px;
   background: ${({ $status }): string => (!$status ? '#EA382A' : '#00905E')};
   display: flex;
@@ -214,6 +213,8 @@ export const StyledCardBottomContainer = styled.div`
   align-self: flex-end;
   gap: 10px;
   padding-bottom: 10px;
+  /* Title Case in English only: the apps set --title-case: none for other languages */
+  text-transform: var(--title-case, capitalize);
 `
 
 export const StyledActionsContainer = styled.div`
@@ -268,7 +269,7 @@ export const StyledCourseContent = styled.span`
 `
 
 export const ItemBlock = styled.div`
-  text-transform: capitalize;
+  text-transform: var(--title-case, capitalize);
 `
 export const StyledItemWrapper = styled.div`
   display: flex;
@@ -359,7 +360,7 @@ export const Action = styled.div<{ disabled?: boolean }>`
 export const Wrapper = styled.div`
   box-sizing: border-box;
   padding: 0 20px 0 0;
-  text-transform: capitalize;
+  text-transform: var(--title-case, capitalize);
 `
 
 export const GridItemContent = styled.section`
