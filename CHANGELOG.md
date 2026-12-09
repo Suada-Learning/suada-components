@@ -1,3 +1,13 @@
+## [1.26.5](https://github.com/Suada-Learning/suada-components/compare/v1.26.4...v1.26.5) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** close the December Dependabot alerts ([b1ba0c8](https://github.com/Suada-Learning/suada-components/commit/b1ba0c85d972c8e7f8ef5f06bb337b5727551694))
+* **deps:** move the Storybook docgen glob to 14 for open Dependabot alerts ([1e7ac50](https://github.com/Suada-Learning/suada-components/commit/1e7ac50d9bf6ef99c8d878d3648c89f446424f41))
+* keep Title Case for English only ([ae24852](https://github.com/Suada-Learning/suada-components/commit/ae2485243d2aa3c36e109bf502e74d2f9d77d287))
+* remove an unused import from the course card styles ([169edcc](https://github.com/Suada-Learning/suada-components/commit/169edccef9333a5216425377e5b4354ffd2fd61a))
+
 ## [1.26.4](https://github.com/Suada-Learning/suada-components/compare/v1.26.3...v1.26.4) (2026-12-07)
 
 
