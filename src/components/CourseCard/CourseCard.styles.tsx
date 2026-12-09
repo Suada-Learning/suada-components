@@ -1,5 +1,4 @@
 import styled from 'styled-components'
-import { styled as MUIStyled } from '@mui/material/styles'
 import { Typography } from '@mui/material'
 
 // CourseLayout
