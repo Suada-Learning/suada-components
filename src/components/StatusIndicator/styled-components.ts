@@ -65,7 +65,7 @@ export const CompanyStatusContainer = styled.div<{ $isActive: boolean }>`
   color: #fff;
   height: 32px;
   padding: 4px 12px;
-  text-transform: capitalize;
+  text-transform: var(--title-case, capitalize);
   border-radius: 4px;
   background: ${({ $isActive }): string => ($isActive ? '#08C694' : '#EA382A')};
   display: flex;

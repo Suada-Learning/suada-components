@@ -141,7 +141,7 @@ export const CourseCard = ({
           <StyledItemWrapper></StyledItemWrapper>
         </GridItemContent>
       </GridItem>
-      <StyledCardBottomContainer style={{ textTransform: 'capitalize' }}>
+      <StyledCardBottomContainer>
         <>
           <GridItemLessons
             checked={fromWizard && selectedItem && selectedItem.includes(item.id) ? true : false}

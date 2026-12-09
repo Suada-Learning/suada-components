@@ -132,7 +132,7 @@ article {
 
 .MuiTab-root {
   min-width: 160px !important;
-  text-transform: capitalize !important;
+  text-transform: var(--title-case, capitalize) !important;
   color: #000 !important;
   font-family: 'Open Sans', sans-serif !important;
   font-weight: 400 !important;
