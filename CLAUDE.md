@@ -62,6 +62,12 @@ Three entry points (see `package.json` → `exports`):
 - `suada-components/components` → components subpath
 - `suada-components/icons` → icons subpath
 
+## Texts and languages
+
+The apps ship in English, Polish and Georgian (team rules, "Interface languages"), but this library reads its texts
+from the app's English `src/i18n/en/translation.json` through `TranslationProvider`. A component that shows new text
+takes it as a prop, so the app passes its own translated text in all three languages. Title Case is English only.
+
 ## Commit Convention
 
 Conventional commits. Release automation via `semantic-release` (`@semantic-release/changelog`, `@semantic-release/git`, `@semantic-release/github`, `@semantic-release/npm`). Bumping the version of a published package will propagate to downstream apps when they `yarn upgrade suada-components`.
