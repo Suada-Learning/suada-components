@@ -34,6 +34,8 @@ import {
   DownloadIcon,
   NotesIcon,
 } from '../../../icons'
+import { translateOr } from '../../Providers/TranslationProvider/translateOr'
+import { useTranslation } from '../../Providers/TranslationProvider/TranslationProvider'
 import { CustomTooltip } from '../../Tooltip'
 
 import { SEEK_INTERVAL_SECONDS } from '../constants'
@@ -83,6 +85,10 @@ const Controls: FC<ControlsProps> = ({
   onQualityChange,
   onAddNote,
 }) => {
+  const { t } = useTranslation()
+  const label = (key: string, fallback: string, params?: Record<string, string | number>): string =>
+    translateOr(t, key, fallback, params)
+
   const handleDownloadClick = async (): Promise<void> => {
     if (onDownload) {
       onDownload()
@@ -125,40 +131,59 @@ const Controls: FC<ControlsProps> = ({
     <StyledControls>
       <StyledSlider
         type='range'
-        aria-label='Seek'
+        aria-label={label('video_player.seek', 'Seek')}
         min={0}
         max={100}
         value={played * 100}
-        aria-valuetext={`${FormatSecondsToTimeString(played * duration)} of ${formatDuration}`}
+        aria-valuetext={label('video_player.time_of', '{{current}} of {{total}}', {
+          current: FormatSecondsToTimeString(played * duration),
+          total: formatDuration,
+        })}
         onMouseDown={onSeekMouseDownHandler}
         onChange={seekHandler}
         onMouseUp={seekMouseUpHandler}
       />
       <StyledControllerLeft>
-        <CustomTooltip title={playing ? 'Pause' : 'Play'}>
+        <CustomTooltip
+          title={
+            playing ? label('video_player.pause', 'Pause') : label('video_player.play', 'Play')
+          }
+        >
           <StyledPlayPauseIconContainer onClick={playPauseHandler}>
             {playing ? <PauseIcon /> : <PlayIcon />}
           </StyledPlayPauseIconContainer>
         </CustomTooltip>
-        <CustomTooltip title={`Rewind ${SEEK_INTERVAL_SECONDS} seconds`}>
+        <CustomTooltip
+          title={label('video_player.rewind_seconds', 'Rewind {{seconds}} seconds', {
+            seconds: SEEK_INTERVAL_SECONDS,
+          })}
+        >
           <StyledRewindIconContainer className='rewind-control' onClick={rewindHandler}>
             <RewindIcon />
           </StyledRewindIconContainer>
         </CustomTooltip>
-        <CustomTooltip title={`Forward ${SEEK_INTERVAL_SECONDS} seconds`}>
+        <CustomTooltip
+          title={label('video_player.forward_seconds', 'Forward {{seconds}} seconds', {
+            seconds: SEEK_INTERVAL_SECONDS,
+          })}
+        >
           <StyledRewindIconContainer className='forward-control' onClick={handleFastForward}>
             <RewindIcon forward />
           </StyledRewindIconContainer>
         </CustomTooltip>
         <StyledVolumeWrapper>
-          <CustomTooltip title={muted ? 'Unmute' : 'Mute'}>
+          <CustomTooltip
+            title={
+              muted ? label('video_player.unmute', 'Unmute') : label('video_player.mute', 'Mute')
+            }
+          >
             <StyledVolumeIconContainer onClick={muteHandler}>
               {muted ? <VolumeMuteIcon /> : <VolumeUpIcon />}
             </StyledVolumeIconContainer>
           </CustomTooltip>
           <StyledVolumeSlider
             type='range'
-            aria-label='Volume'
+            aria-label={label('video_player.volume', 'Volume')}
             value={volume * 100}
             onChange={volumeChangeHandler}
           />
@@ -169,7 +194,7 @@ const Controls: FC<ControlsProps> = ({
       </StyledControllerLeft>
       <StyledControllerRight>
         {handleSkipBackward && (
-          <CustomTooltip title='Previous video'>
+          <CustomTooltip title={label('video_player.previous_video', 'Previous video')}>
             <StyledRewindIconContainer
               className='skip-control'
               onClick={handleSkipBackward}
@@ -180,7 +205,7 @@ const Controls: FC<ControlsProps> = ({
           </CustomTooltip>
         )}
         {handleSkipForward && (
-          <CustomTooltip title='Next video'>
+          <CustomTooltip title={label('video_player.next_video', 'Next video')}>
             <StyledRewindIconContainer
               className='skip-control'
               onClick={handleSkipForward}
@@ -191,7 +216,13 @@ const Controls: FC<ControlsProps> = ({
           </CustomTooltip>
         )}
         {showFavorite && (
-          <CustomTooltip title={isFavorite ? 'Remove from favorites' : 'Add to favorites'}>
+          <CustomTooltip
+            title={
+              isFavorite
+                ? label('video_player.remove_favourite', 'Remove from favorites')
+                : label('video_player.add_favourite', 'Add to favorites')
+            }
+          >
             <StyledHeartIconContainer
               className='favorite-control'
               onClick={toggleIsFavorite}
@@ -202,7 +233,7 @@ const Controls: FC<ControlsProps> = ({
           </CustomTooltip>
         )}
         {showDownload && downloadUrl && (
-          <CustomTooltip title='Download video'>
+          <CustomTooltip title={label('video_player.download', 'Download video')}>
             <StyledDownloadIconContainer className='download-control' onClick={handleDownloadClick}>
               <DownloadIcon />
             </StyledDownloadIconContainer>
@@ -237,14 +268,20 @@ const Controls: FC<ControlsProps> = ({
         />
 
         {onAddNote && (
-          <CustomTooltip title='Add note'>
+          <CustomTooltip title={label('video_player.add_note', 'Add note')}>
             <StyledNotesIconContainer onClick={onAddNote}>
               <NotesIcon />
             </StyledNotesIconContainer>
           </CustomTooltip>
         )}
         {subtitle && (
-          <CustomTooltip title={isSubtitlesChecked ? 'Hide subtitles' : 'Show subtitles'}>
+          <CustomTooltip
+            title={
+              isSubtitlesChecked
+                ? label('video_player.hide_subtitles', 'Hide subtitles')
+                : label('video_player.show_subtitles', 'Show subtitles')
+            }
+          >
             <StyledSubtitlesIconContainer
               onClick={toggleSubtitlesCheck}
               aria-pressed={isSubtitlesChecked}
@@ -255,7 +292,11 @@ const Controls: FC<ControlsProps> = ({
         )}
         {showPictureInPicture && (
           <CustomTooltip
-            title={isPiPActive ? 'Exit picture-in-picture' : 'Enter picture-in-picture'}
+            title={
+              isPiPActive
+                ? label('video_player.exit_pip', 'Exit picture-in-picture')
+                : label('video_player.enter_pip', 'Enter picture-in-picture')
+            }
           >
             <StyledPictureInPictureIconContainer
               className={isPiPActive ? 'pip-active' : ''}
@@ -265,7 +306,13 @@ const Controls: FC<ControlsProps> = ({
             </StyledPictureInPictureIconContainer>
           </CustomTooltip>
         )}
-        <CustomTooltip title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}>
+        <CustomTooltip
+          title={
+            isFullscreen
+              ? label('video_player.exit_fullscreen', 'Exit fullscreen')
+              : label('video_player.enter_fullscreen', 'Enter fullscreen')
+          }
+        >
           <StyledFullscreenIconContainer onClick={handleFullScreen}>
             {isFullscreen ? <MinimizeIcon /> : <MaximizeIcon />}
           </StyledFullscreenIconContainer>
