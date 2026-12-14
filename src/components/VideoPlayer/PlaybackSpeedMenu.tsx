@@ -10,21 +10,20 @@ import {
 } from './PlaybackSpeedMenu.styles'
 import useMenuToggle from './useMenuToggle'
 import { MeterIcon, VideoCheckmarkIcon } from '../../icons'
+import { translateOr } from '../Providers/TranslationProvider/translateOr'
+import { useTranslation } from '../Providers/TranslationProvider/TranslationProvider'
 
-// Translation fallbacks for playback speed labels
-const getTranslationFallback = (key: string): string => {
-  const translations: Record<string, string> = {
-    'general.playback_speed': 'Playback Speed',
-    'general.normal': 'Normal',
-    'playback_speed.2x': '2x',
-    'playback_speed.1_75x': '1.75x',
-    'playback_speed.1_5x': '1.5x',
-    'playback_speed.1_25x': '1.25x',
-    'playback_speed.1x': '1x',
-    'playback_speed.0_75x': '0.75x',
-    'playback_speed.0_5x': '0.5x',
-  }
-  return translations[key] || key
+// English for hosts without these keys
+const FALLBACKS: Record<string, string> = {
+  'general.playback_speed': 'Playback Speed',
+  'general.normal': 'Normal',
+  'playback_speed.2x': '2x',
+  'playback_speed.1_75x': '1.75x',
+  'playback_speed.1_5x': '1.5x',
+  'playback_speed.1_25x': '1.25x',
+  'playback_speed.1x': '1x',
+  'playback_speed.0_75x': '0.75x',
+  'playback_speed.0_5x': '0.5x',
 }
 
 const PlaybackSpeedMenu: FC<PlaybackSpeedMenuProps> = ({
@@ -36,6 +35,8 @@ const PlaybackSpeedMenu: FC<PlaybackSpeedMenuProps> = ({
   customMenuStyles,
 }) => {
   const { menuRef, isVisible: isMenuActive, menuPosition, toggleMenu } = useMenuToggle()
+  const { t } = useTranslation()
+  const getTranslationFallback = (key: string): string => translateOr(t, key, FALLBACKS[key] ?? key)
 
   return (
     <StyledPlaybackMenuWrapper
