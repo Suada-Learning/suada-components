@@ -9,6 +9,6 @@ export const translateOr = (
 ): string => {
   const text = t(key)
   return (text === key ? fallback : text).replace(/{{(\w+)}}/g, (placeholder, name: string) =>
-    name in params ? String(params[name]) : placeholder,
+    Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : placeholder,
   )
 }
